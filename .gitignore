@@ -1,0 +1,8 @@
+bin/
+obj/
+dist/
+*.exe
+*.zip
+# The website and the posts live outside this repository.
+landing/
+social/
