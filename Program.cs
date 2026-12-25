@@ -16,6 +16,7 @@ static class Program
 {
     const string Origin = "http://localhost:47813/"; // fixed: saved profiles belong to the origin
     static readonly string Root = Path.Combine(AppContext.BaseDirectory, "wwwroot") + Path.DirectorySeparatorChar;
+    static readonly string Profile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FURY Vector", "window");
     static readonly string Token = Convert.ToHexString(RandomNumberGenerator.GetBytes(24));
     static readonly string[] Images = [".png", ".jpg", ".jpeg", ".bmp", ".gif", ".webp", ".avif", ".svg", ".tif", ".tiff", ".ico", ".psd", ".jxr", ".wdp", ".heic"];
     static readonly string[] Outputs = [".svg", ".pdf", ".eps", ".ai", ".dxf", ".emf", ".png", ".jpg"];
@@ -38,6 +39,16 @@ static class Program
         using var window = OpenWindow(url);
         if (window is null) { MessageBox.Show("Microsoft Edge or Google Chrome is required.", "FURY Vector"); return; }
         window.WaitForExit();
+        // The browser may restart itself or hand the window to another process, so its first process ending does not mean the window closed.
+        for (var quiet = 0; quiet < 10; quiet = WindowOpen() ? 0 : quiet + 1) Thread.Sleep(1000);
+    }
+
+    // Edge and Chrome hold this file open for as long as the profile is in use.
+    static bool WindowOpen()
+    {
+        try { using var f = File.Open(Path.Combine(Profile, "lockfile"), FileMode.Open, FileAccess.ReadWrite, FileShare.None); return false; }
+        catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException) { return false; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return true; }
     }
 
     // Copies made by "open in default program". A week's grace, since they may hold edits made there.
@@ -57,10 +68,9 @@ static class Program
             .Select(n => Registry.GetValue($@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\{n}", "", null) as string)
             .FirstOrDefault(File.Exists);
         if (browser is null) return null;
-        var profile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FURY Vector", "window");
         return Process.Start(new ProcessStartInfo(browser)
         {
-            ArgumentList = { "--app=" + url, "--user-data-dir=" + profile, "--no-first-run", "--no-default-browser-check", "--disable-background-mode", "--disable-extensions", "--autoplay-policy=no-user-gesture-required", "--window-size=1440,900" },
+            ArgumentList = { "--app=" + url, "--user-data-dir=" + Profile, "--no-first-run", "--disable-sync", "--no-default-browser-check", "--disable-background-mode", "--disable-extensions", "--autoplay-policy=no-user-gesture-required", "--window-size=1440,900" },
         });
     }
 

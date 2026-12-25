@@ -2,9 +2,9 @@
 [Setup]
 AppId={{6C0E7B52-3C0F-4E0B-9C55-7D1D3C9E2A41}
 AppName=FURY Vector
-AppVersion=1.0.0
+AppVersion=1.0.1
 AppPublisher=FURY
-VersionInfoVersion=1.0.0
+VersionInfoVersion=1.0.1
 DefaultDirName={autopf}\FURY Vector
 DisableProgramGroupPage=yes
 DisableDirPage=no
