@@ -130,6 +130,9 @@ static class Program
                 await using (var target = File.Create(file)) await c.Request.InputStream.CopyToAsync(target);
                 Process.Start(new ProcessStartInfo(file) { UseShellExecute = true })?.Dispose();
                 break;
+            case "/api/download": // in the user's own browser, so the setup can close this window
+                Process.Start(new ProcessStartInfo("https://fury-vector.vercel.app/" + (name == "en" ? "en/" : "") + "download/") { UseShellExecute = true })?.Dispose();
+                break;
             case "/api/fonts":
                 await SendJson(c.Response, Fonts.SystemFontFamilies.Select(f => f.Source).Order());
                 break;
@@ -182,7 +185,7 @@ static class Program
         if (!file.StartsWith(Root, StringComparison.OrdinalIgnoreCase) || !File.Exists(file)) { r.StatusCode = 404; return; }
         var type = Path.GetExtension(file) switch { ".html" => "text/html", ".js" => "text/javascript", ".css" => "text/css", ".svg" => "image/svg+xml", _ => "application/octet-stream" };
         var data = await File.ReadAllBytesAsync(file);
-        if (type == "text/html") data = Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(data).Replace("__TOKEN__", Token));
+        if (type == "text/html") data = Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(data).Replace("__TOKEN__", Token).Replace("__VERSION__", typeof(Program).Assembly.GetName().Version!.ToString(3)));
         r.Headers["Cache-Control"] = "no-store";
         r.Headers["X-Frame-Options"] = "DENY";
         await Send(r, type + "; charset=utf-8", data);

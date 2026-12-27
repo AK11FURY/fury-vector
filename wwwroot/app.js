@@ -718,8 +718,22 @@ function renderSettings() {
     h('div', { class: 'prop wide' }, h('span', {}, t('uiSize')), seg('size', [[1, 'sizeS'], [1.15, 'sizeM'], [1.3, 'sizeL'], [1.5, 'sizeXL']], S.size, (v) => { S.size = v; store.set('size', v); setSize(); renderSettings(); resize(); if (S.img) fit(); })),
     check('showGrid', S.grid, setGrid),
     check('sounds', sounds, setSounds),
+    check('updates', store.get('updates', true), setUpdates), h('p', { class: 'hint' }, t('updatesText')),
     h('h3', {}, t('shortcuts')), h('dl', {}, ...KEYS.map(([k, v]) => h('div', {}, h('dt', {}, t(k === 'selectTip2' ? 'select' : k)), h('dd', { dir: 'ltr' }, h('kbd', {}, v))))));
 }
+function setUpdates(v) { store.set('updates', v); $('newVersion').hidden = true; checkVersion(); }
+// Asks the website for the latest version number and sends nothing. Without a connection nothing is shown.
+async function checkVersion() {
+  const mine = document.querySelector('meta[name=version]').content, plain = /^\d+\.\d+\.\d+$/;
+  if (!store.get('updates', true) || !plain.test(mine)) return;
+  try {
+    const { version } = await (await fetch('https://fury-vector.vercel.app/version.json', { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(10000) })).json();
+    if (!plain.test(version) || version === store.get('skipVersion', '') || version.localeCompare(mine, 'en', { numeric: true }) <= 0 || !store.get('updates', true)) return;
+    $('newNumber').textContent = version; $('newVersion').hidden = false;
+  } catch (e) { console.info('No version check:', e.message); }
+}
+$('btnLater').onclick = () => { store.set('skipVersion', $('newNumber').textContent); $('newVersion').hidden = true; };
+$('btnGet').onclick = guard(() => api('download?name=' + lang));
 function setGrid(v) { S.grid = v; store.set('grid', v); render(); }
 // The size of words and icons. A small window limits it, so nothing is pushed out.
 function setSize() {
@@ -958,5 +972,6 @@ const skip = (e) => { e.preventDefault(); e.stopPropagation(); leave(); };
 $('splash').onclick = leave;
 addEventListener('keydown', skip, true);
 setTimeout(leave, 6000);
+checkVersion();
 const start = new URLSearchParams(location.search).get('f');
 if (start) guard(async () => load(new File([await (await api('file?name=' + encodeURIComponent(start))).blob()], start.split(/[\\/]/).pop())))();

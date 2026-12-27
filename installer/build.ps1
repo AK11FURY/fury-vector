@@ -7,5 +7,5 @@ if ($LASTEXITCODE) { throw 'publish failed' }
 $v = (Get-ChildItem "$net\shared\Microsoft.WindowsDesktop.App" -Directory -Filter '10.0.*' | Sort-Object { [version]$_.Name } | Select-Object -Last 1).Name
 foreach ($d in "host\fxr\$v", "shared\Microsoft.NETCore.App\$v", "shared\Microsoft.WindowsDesktop.App\$v") { Copy-Item "$net\$d" "$out\dotnet\$d" -Recurse -Force }
 Copy-Item "$net\LICENSE.txt", "$net\ThirdPartyNotices.txt" "$out\dotnet"
-& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" /Qp "$PSScriptRoot\setup.iss"
+& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" /Qp "/DVersion=$(([xml](Get-Content "$root\FuryVector.csproj")).Project.PropertyGroup.Version)" "$PSScriptRoot\setup.iss"
 if ($LASTEXITCODE) { throw 'installer failed' }

@@ -254,3 +254,15 @@ test('the chosen export format keeps its fill, so its name stays readable, under
   const [over, now] = await run(`await until('hovered', () => key('f:svg').matches(':hover')); const out = [getComputedStyle(key('f:svg')).backgroundImage, key('f:svg').matches(':hover')]; $('exportWin').close(); return [out[1], out[0]];`);
   assert.equal(over, true); assert.match(fill, /gradient/); assert.equal(now, fill);
 });
+
+test('a newer version is offered once, and only when wanted', { skip, timeout: 30000 }, async () => {
+  const r = await run(`const real = window.fetch, out = [], meta = document.querySelector('meta[name=version]'); let asked = 0, latest = '1.10.0'; meta.content = '1.9.0';
+    window.fetch = async (u, o) => { if (!String(u).endsWith('/version.json')) return real(u, o); asked++; if (!latest) throw new Error('offline'); return new Response(JSON.stringify({ version: latest })); };
+    $('btnSettings').click();
+    const turn = async (on) => { if (key('updates').checked !== on) key('updates').click(); await new Promise((r) => setTimeout(r, 50)); }, again = async (v) => { latest = v; await turn(false); await turn(true); return !$('newVersion').hidden; };
+    out.push(await again('1.10.0'), $('newNumber').textContent, await again('1.9.0'), await again('1.8.9'), await again(null), await again('<b>9</b>'));
+    await again('1.10.0'); $('btnLater').click(); out.push($('newVersion').hidden, await again('1.10.0'), await again('1.10.1'));
+    await turn(false); const before = asked; out.push($('newVersion').hidden); await new Promise((r) => setTimeout(r, 50)); out.push(asked === before);
+    $('settingsWin').close(); window.fetch = real; meta.content = '__VERSION__'; return out;`);
+  assert.deepEqual(r, [true, '1.10.0', false, false, false, false, true, false, true, true, true]);
+});

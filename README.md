@@ -15,6 +15,7 @@ A free Windows app that turns logos and artwork into clean, editable vectors. It
 - Exports SVG, PDF, EPS, AI, DXF, EMF, PNG and JPG.
 - Converts many images one after another.
 - Works in English and Arabic, light and dark.
+- Tells you when there is a new version. For this it asks the website for the latest version number and nothing else. You can turn it off in Settings.
 
 ![The points of a shape, ready to move](docs/points.webp)
 

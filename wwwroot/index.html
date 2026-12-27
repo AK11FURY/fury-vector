@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="token" content="__TOKEN__">
+<meta name="version" content="__VERSION__">
 <meta name="theme-color" content="#1c1b1f">
 <title>FURY Vector</title>
 <link rel="icon" href="icon.svg">
@@ -65,6 +66,7 @@
       <p id="upError" role="status"></p>
       <ul id="upList"></ul>
       <div class="row"><button id="btnPaste" data-t="paste"></button><button id="btnStop" data-t="cancel" hidden></button><button id="btnBack" data-t="backToWork" hidden></button></div>
+      <div id="newVersion" role="status" hidden><p><strong><span data-t="newVersion"></span> <bdi id="newNumber"></bdi></strong><span data-t="newVersionText"></span></p><button id="btnLater" data-t="later"></button><button id="btnGet" class="primary" data-t="download"></button></div>
     </div>
     <div id="tools" class="float" hidden></div>
     <div id="busy" role="status" hidden><i></i><span id="busyText"></span><button id="btnCancel" data-t="cancel"></button></div>

@@ -6,6 +6,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>FURY Vector</AssemblyName>
+    <Version>1.1.0</Version>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap> <!-- no folder names of this computer in the program -->
     <ApplicationIcon>icon.ico</ApplicationIcon>
     <RootNamespace>FuryVector</RootNamespace>
   </PropertyGroup>
