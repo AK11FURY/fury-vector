@@ -1,0 +1,20 @@
+dist/test/FURY Vector.app: replacing existing signature
+dist/FURY Vector.app: replacing existing signature
+2863 /Users/runner/work/fury-vector/fury-vector/mac/dist/FURY Vector.app/Contents/MacOS/FURY Vector
+Executable=/Users/runner/work/fury-vector/fury-vector/mac/dist/FURY Vector.app/Contents/MacOS/FURY Vector
+Identifier=app.vercel.fury-vector
+Format=app bundle with Mach-O universal (x86_64 arm64)
+CodeDirectory v=20400 size=655 flags=0x2(adhoc) hashes=14+3 location=embedded
+Signature=adhoc
+Info.plist entries=12
+TeamIdentifier=not set
+Sealed Resources version=2 rules=13 files=18
+Internal requirements count=0 size=12
+x86_64 arm64
+total 1136
+-rw-r--r--   1 runner  staff     637 Dec 28 16:57 build.txt
+drwxr-xr-x   3 runner  staff      96 Dec 28 16:56 FURY Vector.app
+-rw-r--r--@  1 runner  staff  565354 Dec 28 16:56 FURY-Vector.dmg
+drwxr-xr-x  10 runner  staff     320 Dec 28 16:57 shots
+drwxr-xr-x   3 runner  staff      96 Dec 28 16:54 test
+-rw-r--r--   1 runner  staff    5501 Dec 28 16:56 test.txt

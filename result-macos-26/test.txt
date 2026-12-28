@@ -1,0 +1,80 @@
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) | secure true | cores 4 | closedBy false
+✔ what this Mac offers (7365.291875ms)
+✔ the start screen leaves by itself after six seconds (5388.479917ms)
+✔ a second image opens in Basic mode (6844.842417ms)
+✔ a color picked in Basic cannot be changed by clicking in Automatic (93.265292ms)
+✔ with automatic updates off, Automatic mode still offers Update (1233.120125ms)
+✔ editing tools hit the segment under the pointer in both accuracies (5616.783208ms)
+✔ stopping a batch cannot start a second one beside it (1263.749417ms)
+✔ Home shows the start screen and keeps the drawing, and another image can be opened from there (2574.785458ms)
+✔ the start screen shows a file row while a picture is opened, and refuses a file that is not one (4820.285834ms)
+✔ the size of the interface can be changed, and clicks, menus and the drawing still fit (1815.014875ms)
+[
+  [ 'tap', 0.069607213139534, 0.00820294637378538, 0 ],
+  [ 'done', 0.12407893687486649, 0.017422889359295368, 0 ]
+]
+✔ buttons tap, a finished image chimes once, both are quiet, and Settings turns them off (323.277625ms)
+✔ select, move, resize, recolor, undo and redo (277.809917ms)
+✔ shapes, pen, points, boolean and delete change the drawing, and exports contain them (589.139333ms)
+✔ unsaved edits are asked about before another image replaces them (749.270625ms)
+✔ a new trace result keeps the edited drawing in undo (453.968417ms)
+✔ a newer version is offered once, and only when wanted (978.504292ms)
+{"long":422,"fonts":180,"o":[2,3.6,53.8,42.2996,96.2996],"two":[4,3.6,53.8,42.2996,215.5989],"other":[2,-171.5642,-0.3617,22.4225,127.8475],"none":[],"ar":[2,-171.5642,-0.3617,22.4225,127.8475],"bold":[2,3.8,57.3,44.4006,98.8006]}
+✔ fonts, and text as outlines in both directions (302.781167ms)
+pick (1).png, pick (1).svg, pick (2).svg, pick (3).svg, pick.ai, pick.dxf, pick.emf, pick.eps, pick.jpg, pick.pdf, pick.png, pick.svg, pick.tiff
+✔ a TIFF is opened from the panel, and Save, Quick save and a batch write real files without overwriting (7242.918083ms)
+✖ a picture dropped on the icon, the clipboard, and real Command keys (10709.876833ms)
+✔ pictures of the window (2756.468958ms)
+✔ anti-aliased circle is recovered with subpixel accuracy and few nodes (529.830708ms)
+✔ small circle does not get false corners (36.119875ms)
+✔ rectangle keeps four exact corners, smooth and jagged input (123.660833ms)
+✔ jagged slanted edges and circles come out straight and round, not wavy (130.210791ms)
+✔ blend pixels never become a third color, even when it exists elsewhere (157.820916ms)
+✔ thin line survives (164.787125ms)
+✔ thin outline between two solid colors stays in one piece at every subpixel offset (72.875792ms)
+✔ shapes tile the image exactly: neighbours share their boundary (137.401958ms)
+✔ transparency, background removal, and stacked holes (229.073167ms)
+✔ flattened transparency takes the chosen background, also when regions keep their own color (106.910334ms)
+✔ PSD composite: raw and packed, transparency, CMYK (0.837958ms)
+✔ fixed palette limits colors; user palette is used as given (146.638ms)
+✔ photo mode copes with noise and detail levels reduce shapes (2029.865625ms)
+✔ editing tools (25.242917ms)
+✔ degenerate sizes (4.516958ms)
+✔ every export format is well formed (183.033292ms)
+✔ precise: circle, thin line and corners land where they were drawn (2060.189791ms)
+✔ precise: an enlarged picture comes back at full size, clear background stays clear, edits still trace (1524.644834ms)
+✔ a closed shape with a single corner does not vanish (54.650417ms)
+✔ precise: resized pictures give the same few clean shapes as the original (13389.404083ms)
+✔ edges stay one clean curve however the picture was resized (6221.568292ms)
+✔ precise: removing the background does not move the edges (1568.171916ms)
+✔ precise: a see-through area becomes one flat shape on a transparent ground (1364.51575ms)
+✔ precise: a soft shadow turns into grays and leaves the shape round (2196.129125ms)
+✔ boolean operations agree with their definition (2223.273917ms)
+✔ boolean operations on shapes that touch, share sides or are identical (126.310792ms)
+✔ uniting many neighbours that share curved borders stays fast (53.383708ms)
+✔ bounds are exact and anchor points survive a round trip (15.442667ms)
+✔ every format writes fills, outlines and opacity of edited objects (3.906375ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 48
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61753.972208
+
+✖ failing tests:
+
+test at mac/test.mjs:70:1
+✖ a picture dropped on the icon, the clipboard, and real Command keys (10709.876833ms)
+  Error: Error: timeout: duplicated
+      at Interface.<anonymous> (file:///Users/runner/work/fury-vector/fury-vector/mac/test.mjs:29:154)
+      at Interface.emit (node:events:514:28)
+      at [_onLine] [as _onLine] (node:internal/readline/interface:474:12)
+      at [_normalWrite] [as _normalWrite] (node:internal/readline/interface:669:18)
+      at Socket.ondata (node:internal/readline/interface:268:23)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:575:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:526:3)
+      at Readable.push (node:internal/streams/readable:406:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:194:23)

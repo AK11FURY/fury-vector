@@ -1,0 +1,18 @@
+4175 /Users/runner/work/fury-vector/fury-vector/mac/dist/FURY Vector.app/Contents/MacOS/FURY Vector
+Executable=/Users/runner/work/fury-vector/fury-vector/mac/dist/FURY Vector.app/Contents/MacOS/FURY Vector
+Identifier=app.vercel.fury-vector
+Format=app bundle with Mach-O universal (x86_64 arm64)
+CodeDirectory v=20400 size=1775 flags=0x2(adhoc) hashes=49+3 location=embedded
+Signature=adhoc
+Info.plist entries=12
+TeamIdentifier=not set
+Sealed Resources version=2 rules=13 files=18
+Internal requirements count=0 size=12
+x86_64 arm64
+total 1120
+-rw-r--r--   1 runner  staff     531 Dec 28 16:58 build.txt
+drwxr-xr-x   3 runner  staff      96 Dec 28 16:57 FURY Vector.app
+-rw-r--r--@  1 runner  staff  558691 Dec 28 16:57 FURY-Vector.dmg
+drwxr-xr-x  10 runner  staff     320 Dec 28 16:57 shots
+drwxr-xr-x   3 runner  staff      96 Dec 28 16:54 test
+-rw-r--r--   1 runner  staff    7497 Dec 28 16:57 test.txt
