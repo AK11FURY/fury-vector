@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-26]
+        os: [macos-15, macos-26, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: results }
       - run: |
-          cd results && find . -name '*.dmg' -delete
+          mkdir -p results && cd results && find . -name '*.dmg' -delete
           git init -q -b mac-test-results && git add -A
-          git -c user.name='FURY Devs' -c user.email='312470991+AK11FURY@users.noreply.github.com' commit -qm "Results of ${GITHUB_SHA::7}"
+          git -c user.name='FURY Devs' -c user.email='312470991+AK11FURY@users.noreply.github.com' commit --allow-empty -qm "Results of ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" mac-test-results
