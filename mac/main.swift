@@ -33,6 +33,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigation
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: min(1440, room.width), height: min(900, room.height - 28)),
                           styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
         window.title = "FURY Vector"
+        window.titlebarAppearsTransparent = true // shows the color given by "theme"
         window.minSize = NSSize(width: 760, height: 540)
         window.isReleasedWhenClosed = false
         window.contentView = web
@@ -185,6 +186,11 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigation
             reply(true)
         case "download":
             NSWorkspace.shared.open(URL(string: "https://fury-vector.vercel.app/" + (name == "en" ? "en/" : "") + "download/")!)
+            reply(true)
+        case "theme":
+            let light = name == "light"
+            window.appearance = NSAppearance(named: light ? .aqua : .darkAqua)
+            window.backgroundColor = light ? NSColor(srgbRed: 0.922, green: 0.906, blue: 0.882, alpha: 1) : NSColor(srgbRed: 0.11, green: 0.106, blue: 0.122, alpha: 1) // --bar of style.css
             reply(true)
         case "fonts":
             reply(NSFontManager.shared.availableFontFamilies.filter { !$0.hasPrefix(".") }.sorted())

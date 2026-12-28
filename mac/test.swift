@@ -26,7 +26,7 @@ func serveTests(_ app: App) {
                 if let js = ask["js"] as? String {
                     app.web.callAsyncJavaScript(js, arguments: [:], in: nil, in: .page) { r in
                         switch r {
-                        case .success(let v): say(id, "value", v ?? NSNull())
+                        case .success(let v): say(id, "value", v)
                         case .failure(let e): say(id, "error", (e as NSError).userInfo["WKJavaScriptExceptionMessage"] ?? "\(e)")
                         }
                     }

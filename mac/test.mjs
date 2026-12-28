@@ -27,7 +27,7 @@ before(async () => {
     waiting.set(0, { ok, no }); app.on('exit', (c) => no(new Error('the program ended: ' + c)));
     createInterface({ input: app.stdout }).on('line', (l) => { const m = JSON.parse(l), w = waiting.get(m.id); waiting.delete(m.id); 'error' in m ? w.no(new Error(m.error)) : w.ok(m.value); });
   });
-  await run(`(${new Function(helpers + 'return helpers')()})(); if (document.documentElement.lang === 'ar') $('btnLang').click();`);
+  await run(`(${new Function(helpers + 'return helpers')()})(); await furyReady(); if (document.documentElement.lang === 'ar') $('btnLang').click();`);
 }, { timeout: 60000 });
 after(() => app.stdin.end());
 
@@ -56,7 +56,7 @@ test('a TIFF is opened from the panel, and Save, Quick save and a batch write re
   assert.deepEqual(decoded, [140, 140]);
   // The earlier tests replaced the pickers of the page; a fresh page has the real ones again.
   const loaded = new Promise((ok) => waiting.set(0, { ok })); await run(`setTimeout(() => location.reload(), 0)`); await loaded;
-  await run(`(${new Function(helpers + 'return helpers')()})(); $('splash').click(); $('btnOpen').click(); await ready(140); $('btnExport').click(); key('f:svg').click(); key('save').click(); await until('saved', () => /Saved/.test($('toast').textContent));`);
+  await run(`(${new Function(helpers + 'return helpers')()})(); await furyReady(); $('splash').click(); $('btnOpen').click(); await ready(140); $('btnExport').click(); key('f:svg').click(); key('save').click(); await until('saved', () => /Saved/.test($('toast').textContent));`);
   assert.match(readFileSync(join(dir, 'pick.svg'), 'utf8'), /<svg[\s\S]*<path/);
   await run(`$('toast').textContent = ''; key('quick').click(); await until('quick', () => /Saved/.test($('toast').textContent)); $('toast').textContent = ''; key('quick').click(); await until('again', () => /Saved/.test($('toast').textContent)); $('exportWin').close();`);
   for (const f of ['png', 'pdf', 'eps', 'ai', 'dxf', 'emf', 'jpg']) await run(`$('toast').textContent = ''; $('btnExport').click(); key('f:${f}').click(); key('quick').click(); await until('${f}', () => /Saved/.test($('toast').textContent)); $('exportWin').close();`);

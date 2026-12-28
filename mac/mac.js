@@ -29,8 +29,10 @@
   window.showOpenFilePicker = async ({ multiple }) => some(await host('pickFiles', { multiple: !!multiple })).map(fileHandle);
   window.showSaveFilePicker = async ({ suggestedName }) => fileHandle(some(await host('pickSave', { name: suggestedName }))[0]);
   window.showDirectoryPicker = async () => folderHandle(some(await host('pickFolder'))[0]);
+  // The page is loaded before app.js has set everything up; the words appear last.
+  window.furyReady = async () => { while (!document.getElementById('btnLang')?.textContent) await new Promise((r) => setTimeout(r, 20)); };
   // Files dropped on the program icon go the way of files dropped on the window.
-  window.furyOpen = async (list) => { const files = await Promise.all(list.map(fileOf)); dispatchEvent(Object.assign(new Event('drop', { cancelable: true }), { dataTransfer: { files, types: ['Files'] } })); };
+  window.furyOpen = async (list) => { await furyReady(); const files = await Promise.all(list.map(fileOf)); dispatchEvent(Object.assign(new Event('drop', { cancelable: true }), { dataTransfer: { files, types: ['Files'] } })); };
 
   /* ---------- clipboard ---------- */
   const read = async () => { const r = await host('paste'); return r ? [{ types: ['image/png'], getType: async () => pngOf(r) }] : []; };
@@ -53,6 +55,15 @@
     const r = e.target.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.target.close();
   });
+  const theme = () => host('theme', { name: document.documentElement.dataset.theme }); // the title bar follows the page
   // shortcut: dragging the result out of the window needs a native file promise; hidden until someone asks for it.
-  addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: '.drag { display: none !important; }' })));
+  const look = `.drag { display: none !important; }
+    #menu { background: var(--raise); }
+    select { appearance: none; padding-inline-end: 30px; background: var(--raise) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16' fill='none' stroke='%23908b94' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 3-3 3 3M3 10l3 3 3-3'/%3E%3C/svg%3E") right 9px center / 12px no-repeat; }
+    [dir=rtl] select { background-position: left 9px center; }`;
+  addEventListener('DOMContentLoaded', () => {
+    document.head.append(Object.assign(document.createElement('style'), { textContent: look }));
+    new MutationObserver(theme).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+    theme();
+  });
 })();
