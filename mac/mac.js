@@ -65,5 +65,15 @@
     document.head.append(Object.assign(document.createElement('style'), { textContent: look }));
     new MutationObserver(theme).observe(document.documentElement, { attributeFilter: ['data-theme'] });
     theme();
+    // Older Safari engines measure an enlarged element as if it were not enlarged; Edge and newer ones give its place on the screen.
+    const probe = document.body.appendChild(Object.assign(document.createElement('div'), { style: 'position:fixed;width:10px;zoom:2' })), real = Element.prototype.getBoundingClientRect;
+    const old = real.call(probe).width < 15;
+    probe.remove();
+    if (old) Element.prototype.getBoundingClientRect = function () {
+      let k = 1;
+      for (let e = this; e; e = e.parentElement) k *= +getComputedStyle(e).zoom || 1;
+      const r = real.call(this);
+      return new DOMRect(r.x * k, r.y * k, r.width * k, r.height * k);
+    };
   });
 })();

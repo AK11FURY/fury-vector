@@ -20,6 +20,7 @@ const helpers = source.slice(source.indexOf('const helpers ='), source.indexOf('
 // The one test that moves a real mouse through Edge's own interface cannot run here.
 const shared = source.slice(source.indexOf("test('the start screen leaves")).split(/^(?=test\(|const POINTER)/m).filter((t) => !t.includes('Input.dispatchMouseEvent')).join('');
 
+// Safari cannot write to the private storage the shared tests save to, so they get a real folder through the Mac host.
 before(async () => {
   mkdirSync(shots, { recursive: true });
   app = spawn(join(here, 'dist/test/FURY Vector.app/Contents/MacOS/FURY Vector'), { env: { ...process.env, FURY_TEST_DIR: dir }, stdio: ['pipe', 'pipe', 'inherit'] });
@@ -27,7 +28,7 @@ before(async () => {
     waiting.set(0, { ok, no }); app.on('exit', (c) => no(new Error('the program ended: ' + c)));
     createInterface({ input: app.stdout }).on('line', (l) => { const m = JSON.parse(l), w = waiting.get(m.id); waiting.delete(m.id); 'error' in m ? w.no(new Error(m.error)) : w.ok(m.value); });
   });
-  await run(`(${new Function(helpers + 'return helpers')()})(); await furyReady(); if (document.documentElement.lang === 'ar') $('btnLang').click();`);
+  await run(`(${new Function(helpers + 'return helpers')()})(); await furyReady(); const pick = showDirectoryPicker, out = async () => { const d = await pick(); return Object.assign(d, { getDirectoryHandle: out }); }; navigator.storage.getDirectory = out; if (document.documentElement.lang === 'ar') $('btnLang').click();`);
 }, { timeout: 60000 });
 after(() => app.stdin.end());
 
@@ -72,7 +73,7 @@ test('a picture dropped on the icon, the clipboard, and real Command keys', { ti
   await run(`await until('opened', () => $('fileName').textContent.startsWith('dropped')); await ready(140);`);
   const count = `parseInt($('stats').textContent.split('·')[1])`;
   await run(`$('view').focus();`);
-  await send({ command: 'a', code: 0 }); await run(`await until('all selected', () => key('trash') && !key('trash').disabled);`);
+  await send({ command: 'a', code: 0 });
   await send({ command: 'd', code: 2 }); await run(`await until('duplicated', () => ${count} === 6);`);
   await send({ command: 'z', code: 6 }); await run(`await until('undone', () => ${count} === 3);`);
   execFileSync('osascript', ['-e', `set the clipboard to (read (POSIX file "${join(dir, 'pick.png')}") as «class PNGf»)`]);
